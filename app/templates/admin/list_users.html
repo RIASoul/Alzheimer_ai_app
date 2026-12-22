@@ -1,0 +1,21 @@
+<h2>Liste des Médecins</h2>
+<ul>
+    {% for doctor in doctors %}
+        <li>
+            {{ doctor.get_full_name() }} - {{ doctor.email }} - {{ doctor.specialty }}
+            <a href="{{ url_for('admin.edit_user', user_id=doctor.id) }}">Modifier</a> |
+            <a href="{{ url_for('admin.delete_user', user_id=doctor.id) }}" onclick="return confirm('Supprimer ce médecin ?')">Supprimer</a>
+        </li>
+    {% endfor %}
+</ul>
+
+<h2>Liste des Patients</h2>
+<ul>
+    {% for patient in patients %}
+        <li>
+            {{ patient.get_full_name() }} - {{ patient.email }} - Assigné à Dr. {{ patient.assigned_doctor.get_full_name() }}
+            <a href="{{ url_for('admin.edit_user', user_id=patient.id) }}">Modifier</a> |
+            <a href="{{ url_for('admin.delete_user', user_id=patient.id) }}" onclick="return confirm('Supprimer ce patient ?')">Supprimer</a>
+        </li>
+    {% endfor %}
+</ul>

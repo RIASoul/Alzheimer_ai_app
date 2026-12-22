@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+{% block title %}Mon Espace Patient{% endblock %}
+{% block content %}
+
+<style>
+body {
+    background: #f7fafd;
+}
+.patient-glass-header {
+    max-width: 1100px;
+    margin: 2.5rem auto 2.2rem auto;
+    padding: 2.2rem 2.3rem 1.9rem 2.3rem;
+    border-radius: 28px;
+    background: linear-gradient(105deg, #36a9e1 18%, #5ca9fa 50%, #43e97b 100%);
+    color: #fff;
+    box-shadow: 0 10px 44px #5ca9fa16, 0 1.5px 11px #43e97b10;
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    flex-wrap: wrap;
+}
+.patient-glass-header:after {
+    content: "";
+    position: absolute;
+    right: -65px;
+    top: -30px;
+    width: 190px;
+    height: 190px;
+    background: radial-gradient(circle at 70% 30%, #fff6, transparent 75%);
+    opacity: 0.18;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.patient-avatar-lg {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid #e3f2fd;
+    object-fit: cover;
+    background: #eaf6ff;
+    margin-right: 1.6rem;
+    box-shadow: 0 3px 18px #65b7ff15;
+}
+.header-info {
+    flex: 1;
+    min-width: 260px;
+}
+.header-info h1 {
+    font-size: 2.45rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    font-family: 'Montserrat', Arial, sans-serif;
+    letter-spacing: 0.02rem;
+    line-height: 1.16;
+}
+.header-info .id-badge {
+    display: inline-block;
+    background: #fff;
+    color: #36a9e1;
+    font-weight: 700;
+    border-radius: 13px;
+    padding: 0.19rem 1.3rem;
+    margin-bottom: 1.1rem;
+    font-size: 1.09rem;
+    box-shadow: 0 1px 7px #36a9e118;
+}
+.header-info p {
+    font-size: 1.18rem;
+    color: #eafafd;
+    font-weight: 500;
+    margin-top: 0.9rem;
+    margin-bottom: 0.7rem;
+}
+@media (max-width: 900px) {
+    .patient-glass-header { flex-direction: column; align-items: flex-start; gap: 1.3rem; padding: 1.2rem; }
+    .patient-avatar-lg { margin-right: 0; width: 84px; height: 84px; }
+    .header-info h1 { font-size: 1.6rem; }
+}
+
+.main-zone {
+    display: flex;
+    gap: 2.1rem;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto 2.7rem auto;
+}
+.quick-card, .result-card {
+    background: #fff;
+    border-radius: 19px;
+    box-shadow: 0 2px 16px #5ca9fa0f;
+    padding: 2.1rem 1.5rem 1.4rem 1.5rem;
+    flex: 1 1 320px;
+    min-width: 335px;
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+.quick-card h3, .result-card h3 {
+    font-size: 1.19rem;
+    color: #2b57a8;
+    font-weight: 700;
+    margin-bottom: 1.05rem;
+}
+.upload-zone {
+    border: 2px dashed #36a9e1;
+    border-radius: 11px;
+    background: #f4faff;
+    padding: 1.4rem 1.1rem 1.3rem 1.1rem;
+    display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 1.2rem;
+    transition: border .18s;
+}
+.upload-zone:hover { border-color: #43e97b; }
+.upload-label {
+    cursor: pointer; color: #36a9e1; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 1.11rem;
+}
+.upload-label i { font-size: 2.18rem; }
+.upload-input { display: none; }
+.btn { background: linear-gradient(90deg, #36a9e1, #43e97b); color: #fff; border: none; border-radius: 8px; padding: 0.8rem 1.55rem; font-size: 1.09rem; font-weight: 700; cursor: pointer; transition: 0.2s; margin-top: 0.8rem; }
+.btn:hover { background: linear-gradient(90deg, #43e97b, #36a9e1); }
+.card-title-mini { font-size: 1.01rem; color: #2563eb; font-weight: 600; margin-top: 1.7rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;}
+.card-title-mini i { color: #00b894; font-size: 1.18rem; }
+
+.form-section {
+    background: #f8fafd;
+    border-radius: 10px;
+    padding: 1.3rem 1.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 6px #36a9e11a;
+}
+.form-section h4 { color: #36a9e1; margin-bottom: 0.9rem; font-weight: 700; }
+.form-group { margin-bottom: 1.09rem; }
+.radio-group, .checkbox-group {
+    display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 0.19rem;
+}
+.radio-label, .checkbox-label {
+    display: flex; align-items: center; gap: 0.41rem; font-size: 1rem; color: #234; background: #f7fafe; padding: 0.26em 0.8em; border-radius: 16px; font-weight: 500;
+}
+.radio-label:hover, .radio-label:focus-within { background: #e2f7fe; color: #36a9e1; }
+.form-radio { accent-color: #36a9e1; width: 1.08em; height: 1.08em; }
+.form-control {
+    width: 100%;
+    padding: 0.68rem 1rem;
+    border: 1.5px solid #e3eafe;
+    border-radius: 8px;
+    background: #fafdff;
+    font-size: 1.08rem;
+    margin-bottom: 0.24rem;
+    transition: border 0.17s, box-shadow 0.13s;
+}
+.form-control:focus { border-color: #43e97b; box-shadow: 0 0 0 2px #bafae7; outline: none; background: #fff; }
+
+.result-card .score-big {
+    font-size: 2.7rem;
+    color: #10b981;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.01rem;
+}
+.result-card .status-badge {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.27rem 0.99rem;
+    border-radius: 12px;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+    background: #e0ffef;
+    color: #10b981;
+    display: inline-block;
+}
+.result-card .status-badge.pending { background: #fff3cd; color: #856404; }
+.result-card .diagnosis { color: #2563eb; font-size: 1.11rem; font-weight: 700; margin-bottom: 0.4rem; }
+.result-card .download-link {
+    display: inline-flex; align-items: center; gap: 0.4rem; color: #2563eb; font-weight: 700; margin-top: 0.4rem; text-decoration: none; transition: color 0.18s;
+}
+.result-card .download-link:hover { color: #10b981; text-decoration: underline; }
+
+.history-section {
+    max-width: 1100px;
+    margin: 0 auto 2.5rem auto;
+    background: #fff;
+    border-radius: 19px;
+    box-shadow: 0 2px 14px #36a9e10b;
+    padding: 2rem 2rem 1.3rem 2rem;
+}
+.history-section h3 { font-size: 1.21rem; color: #36a9e1; font-weight: 700; margin-bottom: 1.4rem;}
+.timeline {
+    list-style: none; padding-left: 0; margin: 0;
+}
+.timeline li {
+    padding: 1.1rem 0.9rem;
+    border-left: 4px solid #43e97b;
+    margin-bottom: 1.1rem;
+    background: #f7fafd;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    position: relative;
+}
+.timeline .date { font-size: 0.97rem; font-weight: 700; color: #2563eb; min-width: 84px;}
+.timeline .desc { font-size: 1.04rem; color: #222; flex: 1;}
+.timeline .status {
+    font-size: 0.97rem;
+    font-weight: 700;
+    padding: 0.21rem 0.79rem;
+    border-radius: 12px;
+    margin-left: 0.3rem;
+    background: #e3eaf6;
+    color: #4361ee;
+}
+.timeline .status.validated { background: #e0ffef; color: #10b981; }
+.timeline .status.rejected { background: #ffe3e3; color: #e63946; }
+.timeline .status.uncertain { background: #fffbe9; color: #eab308; }
+.timeline .status.pending { background: #fff3cd; color: #856404; }
+.timeline .download-link {
+    background: linear-gradient(100deg, #36a9e1 50%, #43e97b 100%);
+    color: #fff; font-weight: 600; border-radius: 8px;
+    padding: 0.5em 1.3em; text-decoration: none;
+    margin-left: 1.2rem; transition: background 0.18s;
+}
+.timeline .download-link:hover { background: linear-gradient(100deg, #43e97b 50%, #36a9e1 100%); }
+
+@media (max-width: 1000px) {
+    .main-zone { flex-direction: column; gap: 1.4rem; }
+    .history-section { padding: 1rem 0.5rem;}
+}
+@media (max-width: 600px) {
+    .main-zone, .history-section { padding: 0.5rem;}
+    .patient-glass-header {padding: 1rem;}
+}
+</style>
+
+<!-- HEADER PREMIUM PATIENT -->
+<div class="patient-glass-header">
+    <img class="patient-avatar-lg"
+        src="{{ url_for('static', filename=current_user.photo_path or 'img/avatar-default.png') }}"
+        alt="Avatar patient">
+    <div class="header-info">
+        <h1>Bienvenue sur votre Espace Patient</h1>
+        <div class="id-badge"><i class="fas fa-user-injured"></i> Patient&nbsp;: #{{ current_user.id }}</div>
+        <p>
+            Bonjour <b>{{ current_user.get_full_name() }}</b>, accédez à vos analyses IRM, suivez vos résultats IA et consultez vos dossiers médicaux en toute sécurité.
+        </p>
+    </div>
+</div>
+
+<!-- ZONE CENTRALE : Actions rapides -->
+<div class="main-zone">
+    <div class="quick-card">
+        <h3><i class="fas fa-file-medical"></i> Nouvelle analyse IRM</h3>
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            <div class="upload-zone">
+                <label class="upload-label">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Glissez-déposez ou cliquez pour importer une IRM</span>
+                    {{ form.mri_image(class="upload-input") }}
+                </label>
+                <small>Formats acceptés : JPG, PNG</small>
+            </div>
+            <h4 class="card-title-mini"><i class="fas fa-clipboard-list"></i> Questionnaire d’évaluation</h4>
+            <!-- QCM Patient -->
+            <div class="form-section">
+                <h4>Informations personnelles</h4>
+                <div class="form-group">
+                    {{ form.age.label }}
+                    <div class="radio-group">
+                        {% for subfield in form.age %}
+                            <label class="radio-label">
+                                {{ subfield(class="form-radio") }}
+                                {{ subfield.label.text }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ form.gender.label }}
+                    <div class="radio-group">
+                        {% for subfield in form.gender %}
+                            <label class="radio-label">
+                                {{ subfield(class="form-radio") }}
+                                {{ subfield.label.text }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="form-section">
+                <h4>Antécédents médicaux</h4>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">{{ form.diabetes() }} {{ form.diabetes.label.text }}</label>
+                    <label class="checkbox-label">{{ form.hypertension() }} {{ form.hypertension.label.text }}</label>
+                    <label class="checkbox-label">{{ form.stroke() }} {{ form.stroke.label.text }}</label>
+                    <label class="checkbox-label">{{ form.family_history() }} {{ form.family_history.label.text }}</label>
+                </div>
+                <div class="form-group medication-field">
+                    <label for="current_medication" class="form-label-med">Médicaments actuels (optionnel)</label>
+                    {{ form.current_medication(class="form-control medication-input", id="current_medication", placeholder="Ex. : Aspirine, Donépézil...") }}
+                </div>
+            </div>
+            <div class="form-section">
+                <h4>Symptômes récents</h4>
+                <div class="form-group">
+                    {{ form.memory_loss.label }}
+                    <div class="radio-group">
+                        {% for subfield in form.memory_loss %}
+                            <label class="radio-label">
+                                {{ subfield(class="form-radio") }}
+                                {{ subfield.label.text }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ form.disorientation.label }}
+                    <div class="radio-group">
+                        {% for subfield in form.disorientation %}
+                            <label class="radio-label">
+                                {{ subfield(class="form-radio") }}
+                                {{ subfield.label.text }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ form.planning_difficulty.label }}
+                    <div class="radio-group">
+                        {% for subfield in form.planning_difficulty %}
+                            <label class="radio-label">
+                                {{ subfield(class="form-radio") }}
+                                {{ subfield.label.text }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ form.mood_change.label }}
+                    <div class="radio-group">
+                        {% for subfield in form.mood_change %}
+                            <label class="radio-label">
+                                {{ subfield(class="form-radio") }}
+                                {{ subfield.label.text }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <button class="btn" type="submit">
+                <i class="fas fa-paper-plane"></i> Soumettre l’analyse
+            </button>
+        </form>
+    </div>
+    <div class="result-card">
+        <h3><i class="fas fa-microscope"></i> Dernier résultat IA</h3>
+        {% if last_result %}
+        <div class="score-big">{{ last_result.ai_score|round(2) }}</div>
+        <div class="diagnosis">{{ last_result.diagnosis }}</div>
+        <span class="status-badge {{ 'validated' if last_result.status == 'validated' else 'pending' }}">
+            {{ 'Validé par médecin' if last_result.status == 'validated' else 'En attente' }}
+        </span>
+        {% if last_result.pdf_report_path %}
+            <a href="{{ url_for('static', filename=last_result.pdf_report_path) }}" class="download-link" target="_blank">
+                <i class="fas fa-file-download"></i> Rapport PDF
+            </a>
+        {% endif %}
+        {% else %}
+        <div class="diagnosis">Aucune analyse récente validée.</div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Timeline historique -->
+<div class="history-section">
+    <h3><i class="fas fa-history"></i> Historique des analyses</h3>
+    <ul class="timeline">
+        {% for record in medical_history %}
+        <li>
+            <span class="date">{{ record.created_at.strftime('%d/%m/%Y') }}</span>
+            <span class="desc">{{ record.ai_analysis }} (score : {{ record.ai_score|round(2) }})</span>
+            <span class="status {{ record.status }}">
+                {{ 'Validé' if record.status == 'validated' else ('Refusé' if record.status == 'rejected' else ('Incertain' if record.status == 'uncertain' else 'En attente')) }}
+            </span>
+         {% if record.pdf_report_path %}
+  <a href="{{ url_for('patient.download_pdf', record_id=record.id) }}" class="download-link {{ record.status }}">
+    <i class="fas fa-file-download"></i> Télécharger PDF
+  </a>
+{% endif %}
+
+        </li>
+        {% else %}
+        <li><span class="desc">Aucune analyse précédente</span></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

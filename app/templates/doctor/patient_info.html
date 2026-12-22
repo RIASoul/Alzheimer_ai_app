@@ -1,0 +1,430 @@
+{% extends "base.html" %}
+{% block title %}Validation Analyse | Dossier Patient{% endblock %}
+{% block content %}
+
+<style>
+body {
+    background: linear-gradient(120deg, #e0ecfa 0%, #f8f9fd 100%);
+}
+.patient-validate-wrapper {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 2.8rem 2.5rem 2.4rem 2.5rem;
+    background: #fff;
+    border-radius: 2.5rem;
+    box-shadow: 0 12px 44px #2563eb21;
+    border: 2px solid #e6eaf5;
+    position: relative;
+    overflow: visible;
+}
+.validate-header {
+    display: flex; align-items: center; gap: 1.8rem; margin-bottom: 2.5rem;
+    background: linear-gradient(90deg,#e5f7fa 45%,#d4e0fc 100%);
+    padding: 1.5rem 1.3rem;
+    border-radius: 1.7rem;
+    box-shadow: 0 3px 15px #18b7b516;
+    position: relative;
+}
+.validate-header img {
+    width: 74px; height: 74px; border-radius: 50%; object-fit: cover;
+    border: 3.5px solid #fff;
+    background: #e3f2fd;
+    box-shadow: 0 2px 10px #36a9e128;
+}
+.validate-header-info {
+    flex: 1;
+    min-width: 0;
+}
+.validate-patient-name {
+    font-size: 1.7rem; font-weight: 900; color: #2477ec; margin-bottom: 0.1rem;
+    letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.validate-meta {
+    color: #6486ab; font-size: 1.1rem; display: flex; gap: 1.35rem; flex-wrap: wrap;
+    margin-bottom: 0.18rem;
+}
+.doctor-badge {
+    background: #e6fcf3; color: #13bb82; border-radius: 99px; padding: 0.18rem 0.95rem;
+    font-size: 1.01rem; font-weight: 700; margin-left: 0.9rem; letter-spacing:0.5px;
+    display: inline-flex; align-items: center; gap:0.4rem;
+}
+
+.analysis-card {
+    border-radius: 1.7rem;
+    background: linear-gradient(98deg,#fafdff 67%,#d2f6ff 100%);
+    box-shadow: 0 3px 22px #63c4e836;
+    padding: 2rem 2.2rem 1.6rem 2.2rem;
+    margin-bottom: 2.3rem;
+    border: 2px solid #e3eaf6;
+    position: relative;
+}
+.status-chip {
+    position: absolute; top: 1.5rem; right: 1.8rem;
+    background: #f4f7fd; color: #3f37c9; font-weight: 800;
+    padding: 0.42rem 1.3rem; border-radius: 999px; font-size: 1.07rem;
+    box-shadow: 0 2px 11px #21db7c25;
+    display: flex; align-items: center; gap: 0.42rem;
+}
+.status-chip.validated {background:#e6fcf3;color:#18b57c;}
+.status-chip.rejected {background:#fde2e2;color:#e63946;}
+.status-chip.pending {background:#e9edfc;color:#3f37c9;}
+
+.analysis-date {
+    color: #2563eb; font-size: 1.13rem; font-weight: 700; margin-bottom: 0.65rem; display:flex;align-items:center;gap:0.55rem;
+    letter-spacing:0.2px;
+}
+.analysis-ai-score {
+    color: #1362a5; font-weight: 900; font-size: 1.19rem; margin-bottom: 0.9rem;
+}
+.analysis-diagnosis {
+    font-size: 1.17rem; font-weight: 800; margin-bottom: 1.05rem; color: #1e293b;
+}
+.analysis-mri-img {
+    max-width: 250px; border-radius: 0.9rem; box-shadow: 0 2px 9px #18b7b516;
+    border: 1.5px solid #a0b8e2;
+    background: #f4f7fd; margin-bottom: 1.2rem; margin-top: 0.8rem;
+}
+.chips-list {
+    display: flex; flex-wrap: wrap; gap: 1.3rem; margin: 1.25rem 0 1.05rem 0;
+}
+.chip {
+    background: #f3f7fc;
+    color: #287bce; border-radius: 99px; padding: 0.38rem 1.3rem;
+    font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 0.38rem;
+    box-shadow:0 1px 7px #18b7b516;
+}
+.chip i { font-size: 1.13rem; }
+
+.form-section {
+    background: #f8fafd;
+    border-radius: 1.15rem;
+    padding: 2.4rem 1.3rem 1.6rem 1.3rem;
+    margin-top: 1.2rem;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 2px 10px #63c4e815;
+    margin-bottom: 2.5rem;
+}
+
+.form-section legend {
+    font-size: 1.21rem; color: #2477ec; font-weight: 800; margin-bottom: 1.5rem;
+    border-left: 3px solid #48d6ef; padding-left: 0.85rem;
+    letter-spacing: 0.3px;
+}
+.modern-upload {
+    background: linear-gradient(90deg, #d2fbe9 0%, #e0f7fa 100%);
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.18rem 1.7rem;
+    font-size: 1.13rem;
+    margin-bottom: 1.55rem;
+    position: relative;
+    box-shadow: 0 2px 10px #18b57c18;
+    flex-wrap: wrap;
+}
+.upload-bigicon {
+    font-size: 2.15rem;
+    color: #00b894;
+    margin-right: 0.4rem;
+    background: #f3f8ff;
+    border-radius: 50%;
+    padding: 8px 11px;
+    box-shadow: 0 2px 10px #18b57c19;
+}
+.upload-title {
+    font-weight: 700;
+    color: #13bb82;
+    letter-spacing: 0.6px;
+    margin-right: 0.55rem;
+}
+.upload-label {
+    background: #fff;
+    color: #2477ec;
+    border-radius: 1.2rem;
+    padding: 0.55rem 1.2rem;
+    border: 2px solid #e0eafc;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-decoration: underline;
+    margin-right: 0.65rem;
+    margin-left: 0.2rem;
+    box-shadow: 0 2px 6px #a5d6a722;
+}
+.upload-label:hover {
+    background: #e0f2fe;
+    color: #287bce;
+    border-color: #43e97b;
+    text-decoration: none;
+}
+.label-text {
+    font-size: 1.09rem;
+}
+.file-input { display: none; }
+.file-selected {
+    font-size: 1.07rem;
+    color: #0a8058;
+    font-weight: 500;
+    margin-left: 0.4rem;
+    background: #e6fcf3;
+    border-radius: 0.6rem;
+    padding: 0.22rem 0.9rem;
+    display: inline-block;
+}
+
+.diag-choice {
+    display: flex;
+    gap: 2.1rem;
+    margin-bottom: 1.4rem;
+    flex-wrap: wrap;
+}
+.toggle-radio { display: none; }
+.toggle-btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border-radius: 2.2rem;
+    background: #f6faff;
+    border: 3px solid var(--color, #4361ee);
+    color: var(--color, #4361ee);
+    font-weight: 800;
+    font-size: 1.12rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    user-select: none;
+    letter-spacing: 0.2px;
+}
+.toggle-radio:checked + .toggle-btn {
+    background: var(--color, #43e97b);
+    color: #fff;
+    border-color: var(--color, #43e97b);
+    box-shadow: 0 2px 12px var(--color, #43e97b)33;
+    transform: translateY(-2px) scale(1.035);
+}
+.toggle-btn:hover {
+    filter: brightness(1.10);
+}
+.styled-select-wrapper { margin-bottom: 1.4rem; }
+.styled-select {
+    position: relative;
+    display: inline-block;
+    width: 220px;
+}
+.styled-select select.form-control {
+    appearance: none;
+    background: #f3f8ff;
+    border: 2.5px solid #e0eafc;
+    border-radius: 0.8rem;
+    padding: 0.77rem 2.4rem 0.77rem 1.1rem;
+    font-size: 1.11rem;
+    color: #212529;
+    outline: none;
+    width: 100%;
+    font-weight: 700;
+    box-shadow: 0 2px 7px #dbeafe18;
+    transition: border 0.19s, box-shadow 0.19s;
+}
+.styled-select select.form-control:focus {
+    border: 2.5px solid #13bb82;
+    background: #fff;
+    box-shadow: 0 4px 12px #13bb8234;
+}
+.styled-select .select-arrow {
+    position: absolute;
+    right: 1.22rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #13bb82;
+    font-size: 1.19rem;
+}
+.form-label {
+    font-size: 1.14rem;
+    font-weight: 800;
+    color: #2477ec;
+    margin-bottom: 0.36rem;
+    display: inline-block;
+}
+.doctor-comment-box {
+    background: #fff; border-radius: 1rem;
+    min-height: 72px; padding: 0.8rem 1.15rem; border: 2px solid #dbeafe;
+    margin: 1.2rem 0 0.77rem 0;
+    font-size: 1.11rem; color: #263238; width:100%;
+    box-shadow: 0 2px 11px #a3c4f616;
+    resize: vertical;
+}
+.recommend-list {
+    display: flex; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+}
+.recommend-list label {
+    display:flex;align-items:center;gap:0.31rem;
+    font-size:1.08rem;font-weight:600;color:#166088;background:#e6fcf3;border-radius:7px;padding:7px 12px;
+    cursor:pointer;transition:background 0.15s;
+}
+.recommend-list label:hover {background:#d2fbe9;}
+.validate-btn {
+    background: linear-gradient(90deg,#2477ec 0%,#13bb82 100%);
+    color: #fff; border: none; border-radius: 11px; padding: 1.1rem 2.9rem;
+    font-weight: 900; font-size: 1.15rem; margin-top: 1.5rem;
+    box-shadow: 0 2px 14px #13bb8224; transition: background 0.17s;
+    cursor:pointer;
+    letter-spacing:0.12px;
+}
+.validate-btn:hover {background: linear-gradient(90deg,#13bb82 0%,#2477ec 100%);box-shadow:0 5px 18px #13bb8235;}
+.box-feedback { background: #fef9c3; border-radius: 1.1rem; padding: 1.22rem 1.25rem; color: #927c08; font-weight: 700; margin-top: 1.7rem; box-shadow: 0 2px 7px #ffe06623; font-size: 1.13rem; text-align: center; display: none;}
+.show-feedback .box-feedback {display:block;}
+a.btn.btn-primary {
+    margin-right: 1.1rem;
+    background: linear-gradient(90deg, #2563eb 0%, #13bb82 100%);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0.7rem 1.7rem;
+    transition: background .17s;
+    font-size: 1.04em;
+    box-shadow: 0 1px 7px #13bb8218;
+}
+a.btn.btn-primary:hover {background: linear-gradient(90deg, #13bb82 0%, #2563eb 100%);}
+@media (max-width: 600px) {
+    .patient-validate-wrapper {padding: 1rem;}
+    .analysis-card, .form-section {padding: 1rem;}
+    .chips-list {flex-direction:column;}
+    .validate-header {flex-direction:column; gap:1.2rem; text-align:center;}
+    .validate-header img {margin-bottom:7px;}
+}
+</style>
+
+<div class="patient-validate-wrapper">
+    <div class="validate-header">
+        <img src="{{ patient.photo_path and url_for('static', filename=patient.photo_path) or url_for('static', filename='img/avatar.png') }}" alt="Avatar">
+        <div class="validate-header-info">
+            <div class="validate-patient-name"><i class="fas fa-user"></i> {{ patient.get_full_name() }}</div>
+            <div class="validate-meta">
+                <span><i class="fas fa-envelope"></i> {{ patient.email }}</span>
+                <span><i class="fas fa-id-card"></i> ID: {{ patient.id }}</span>
+                {% if patient.assigned_doctor %}
+                    <span class="doctor-badge"><i class="fas fa-user-md"></i> {{ patient.assigned_doctor.get_full_name() }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% for record in records %}
+    <div class="analysis-card">
+        <div class="analysis-date"><i class="far fa-calendar-check"></i> Analyse du {{ record.created_at.strftime('%d/%m/%Y') }}</div>
+        {# --- Affichage dynamique du statut --- #}
+        {% if record.status == 'validated' %}
+            <span class="status-chip validated"><i class="fas fa-check-circle"></i> Validé</span>
+        {% elif record.status == 'rejected' %}
+            <span class="status-chip rejected"><i class="fas fa-times-circle"></i> Refusé</span>
+        {% elif record.status == 'uncertain' %}
+            <span class="status-chip pending"><i class="fas fa-exclamation-circle"></i> Incertain</span>
+        {% else %}
+            <span class="status-chip pending"><i class="fas fa-info-circle"></i> En attente</span>
+        {% endif %}
+        <div class="analysis-ai-score">
+            Score IA : <strong>{{ record.ai_score|round(2) }}</strong>
+            {% if record.ai_analysis %} | <span class="analysis-diagnosis">{{ record.ai_analysis }}</span>{% endif %}
+        </div>
+        {% if record.mri_image_path %}
+            <img src="{{ url_for('static', filename=record.mri_image_path) }}" class="analysis-mri-img" alt="IRM">
+        {% endif %}
+        <div class="chips-list">
+            <div class="chip"><i class="fas fa-brain"></i> Symptômes : {{ record.symptoms or 'Non renseigné' }}</div>
+            <div class="chip"><i class="fas fa-dna"></i> ATCD familiaux : {{ record.family_history or 'Non renseigné' }}</div>
+        </div>
+        {% if record.notes %}
+            <div class="chip" style="background:#fffbe8;color:#ad7f03;">
+                <i class="fas fa-comment-dots"></i> Notes patient : {{ record.notes }}
+            </div>
+        {% endif %}
+    </div>
+    <form method="POST" action="{{ url_for('doctor.validate_record', patient_id=patient.id, record_id=record.id) }}" enctype="multipart/form-data" class="form-section" id="validation-form-{{ record.id }}">
+        {{ form.hidden_tag() }}
+        <legend>Validation médicale & recommandations</legend>
+        <div class="modern-upload" id="modern-upload-{{ record.id }}">
+            <i class="fas fa-cloud-upload-alt upload-bigicon"></i>
+            <span class="upload-title">Ajouter rapport complémentaire (PDF/Word)</span>
+            <label class="upload-label" for="upload_file_{{ record.id }}">
+                <span class="label-text">Sélectionner un fichier</span>
+                {{ form.report_pdf(class="file-input", id="upload_file_" ~ record.id) }}
+            </label>
+            <span class="file-selected" id="file-name-{{ record.id }}">Aucun fichier choisi</span>
+        </div>
+        <div class="diag-choice">
+            {% for subfield in form.validation %}
+                <input
+                    type="radio"
+                    id="validation-{{ loop.index0 }}"
+                    name="{{ subfield.name }}"
+                    value="{{ subfield.data }}"
+                    {{ subfield.checked and 'checked' or '' }}
+                    class="toggle-radio"
+                >
+                <label class="toggle-btn"
+                    for="validation-{{ loop.index0 }}"
+                    {% if loop.index0 == 0 %}style="--color: #10b981;"{% endif %}
+                    {% if loop.index0 == 1 %}style="--color: #e63946;"{% endif %}
+                    {% if loop.index0 == 2 %}style="--color: #f59e42;"{% endif %}
+                >
+                    {{ subfield.label.text }}
+                </label>
+            {% endfor %}
+        </div>
+        <div class="styled-select-wrapper">
+            <label for="stage" class="form-label">Stade Alzheimer :</label>
+            <div class="styled-select">
+                {{ form.stage(class="form-control", id="stage") }}
+                <span class="select-arrow"><i class="fas fa-chevron-down"></i></span>
+            </div>
+        </div>
+        <div>
+            <label for="doctor_notes_{{ record.id }}" class="form-label">Commentaires du médecin :</label>
+            {{ form.doctor_notes(class="doctor-comment-box", id="doctor_notes_" ~ record.id, placeholder="Ex. : Nécessite un rendez-vous, conseils, etc.") }}
+        </div>
+        <div class="recommend-list">
+            <label>{{ form.recommendations() }} Bilan neuropsychologique</label>
+            <label>{{ form.reevaluation() }} Réévaluation dans 6 mois</label>
+            <label>{{ form.treatment() }} Traitement médicamenteux</label>
+        </div>
+        <a href="{{ url_for('doctor.download_patient_report', patient_id=patient.id, record_id=record.id) }}"
+            class="btn btn-primary">
+            <i class="fas fa-download"></i> Télécharger le dossier global
+        </a>
+        <button type="submit" class="validate-btn">
+            <i class="fas fa-check-circle"></i> Valider l'analyse
+        </button>
+        <div class="box-feedback" id="box-feedback-{{ record.id }}">
+            <i class="fas fa-calendar-plus"></i> <b>Rendez-vous conseillé :</b>
+            <span id="rendezvous-text-{{ record.id }}">Le patient sera recontacté par le secrétariat médical.</span>
+        </div>
+    </form>
+    {% endfor %}
+</div>
+
+
+<script>
+    // UX: Affichage dynamique du nom du fichier
+    document.querySelectorAll('.file-input').forEach(input => {
+        input.addEventListener('change', function(e) {
+            const id = this.id.split('_').pop();
+            const fileName = e.target.files[0] ? e.target.files[0].name : "Aucun fichier choisi";
+            document.getElementById('file-name-' + id).textContent = fileName;
+        });
+    });
+    // UX: Feedback rendez-vous dynamique pour chaque textarea commentaire
+    document.querySelectorAll('.doctor-comment-box').forEach(textarea => {
+        textarea.addEventListener('input', function(e) {
+            const id = this.id.split('_').pop();
+            const box = document.getElementById('box-feedback-' + id);
+            const text = document.getElementById('rendezvous-text-' + id);
+            if (e.target.value.toLowerCase().includes('rendez-vous')) {
+                text.textContent = "Merci ! Ce commentaire sera visible côté patient.";
+                box.parentElement.classList.add('show-feedback');
+            } else {
+                box.parentElement.classList.remove('show-feedback');
+            }
+        });
+    });
+</script>
+{% endblock %}

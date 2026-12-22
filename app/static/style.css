@@ -1,0 +1,16 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #f8f8f8;
+}
+
+nav {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 10px;
+    margin: 10px 0;
+    background-color: #ffe6e6;
+    border-left: 5px solid red;
+}

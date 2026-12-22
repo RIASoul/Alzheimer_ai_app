@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.messagerie-board {
+    max-width: 720px;
+    margin: 38px auto;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 8px 40px #2676e724;
+    padding: 2.4rem 2.1rem 2rem 2.1rem;
+}
+.messagerie-board h2 {
+    font-size: 2rem;
+    font-family: 'Montserrat', sans-serif;
+    color: #2563eb;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    text-align: left;
+    letter-spacing: 0.01rem;
+}
+.patient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.patient-card-message {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #f3f8ff 80%, #e9f5ff 100%);
+    border-radius: 16px;
+    padding: 1.3rem 2rem 1.3rem 1.1rem;
+    box-shadow: 0 2px 14px #67e4fa12;
+    transition: box-shadow 0.21s, border 0.23s;
+    position: relative;
+    border: 2px solid #e0eafc;
+}
+.patient-card-message:hover {
+    box-shadow: 0 8px 32px #67e4fa33;
+    border: 2px solid #43e97b;
+    transform: translateY(-2px) scale(1.014);
+}
+.patient-avatar-msg {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1.2rem;
+    background: #eaf6ff;
+    border: 2.5px solid #b4d9ff;
+}
+.patient-info-msg {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.patient-name-msg {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #293357;
+    margin-bottom: 3px;
+    font-family: 'Montserrat',sans-serif;
+}
+.patient-email-msg {
+    font-size: 0.99rem;
+    color: #789;
+    margin-bottom: 0.4rem;
+}
+.msg-open-btn {
+    background: linear-gradient(90deg,#43e97b 0%, #2676e7 100%);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 0.75rem 2.3rem;
+    font-weight: 700;
+    font-size: 1.07rem;
+    text-decoration: none;
+    box-shadow: 0 2px 10px #2676e726;
+    transition: background 0.19s, box-shadow 0.17s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1.2rem;
+    position: relative;
+}
+.msg-open-btn:hover {
+    background: linear-gradient(90deg,#2676e7 0%,#43e97b 100%);
+    color: #fff;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 5px 18px #43e97b33;
+    text-decoration: none;
+}
+.msg-badge-unread {
+    background: #e63946;
+    color: #fff;
+    font-size: 0.91em;
+    font-weight: 700;
+    border-radius: 99px;
+    padding: 0.16em 0.74em;
+    position: absolute;
+    top: -16px; right: -16px;
+    box-shadow: 0 2px 8px #e6394624;
+}
+@media (max-width: 650px) {
+    .messagerie-board {padding: 1.1rem 0.3rem;}
+    .patient-card-message {flex-direction: column; gap: 0.8rem; align-items: flex-start; padding: 0.8rem 0.6rem;}
+    .patient-avatar-msg {margin-right: 0;}
+    .msg-open-btn {margin-left: 0;}
+}
+</style>
+
+<div class="messagerie-board">
+    <h2><i class="fas fa-comments"></i> Messagerie — Patients suivis</h2>
+    <div class="patient-list">
+        {% for patient in patients %}
+        <div class="patient-card-message">
+            <img class="patient-avatar-msg"
+                 src="{{ url_for('static', filename=(patient.photo_path if patient.photo_path else 'img/avatar.png')) }}"
+                 alt="Avatar">
+            <div class="patient-info-msg">
+                <span class="patient-name-msg">{{ patient.get_full_name() }}</span>
+                <span class="patient-email-msg">{{ patient.email }}</span>
+            </div>
+            <a class="msg-open-btn"
+               href="{{ url_for('doctor.messages', patient_id=patient.id) }}">
+                <i class="fas fa-envelope-open-text"></i> Ouvrir
+                {# Badge non lus (si tu ajoutes la logique) #}
+                {# <span class="msg-badge-unread">3</span> #}
+            </a>
+        </div>
+        {% else %}
+        <div class="patient-card-message" style="justify-content:center;">
+            Aucun patient assigné pour la messagerie.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

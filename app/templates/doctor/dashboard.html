@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Médecin{% endblock %}
+{% block content %}
+<style>
+body { background: #f4f7fa; }
+.doctor-dashboard-container {
+    max-width: 1150px; margin: 2.5rem auto; padding: 0 1rem 2rem 1rem;
+}
+.doctor-header {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    background: linear-gradient(90deg, #6da6f7 0%, #20e3b2 100%);
+    color: #fff; border-radius: 22px 22px 13px 13px; box-shadow: 0 5px 25px #3d8bfa20;
+    padding: 2.1rem 1.4rem 1.7rem 1.4rem; margin-bottom: 2.6rem; position: relative;
+}
+.doctor-header h2 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2.2rem; margin-bottom: 0.4rem;}
+.doctor-header .subtitle {font-size: 1.12rem; color: #e6fff9; margin-bottom: 1.4rem;}
+.stats-bar {
+    display: flex; gap: 2.5rem; justify-content: center; margin-bottom: 1.6rem; flex-wrap: wrap;
+}
+.stats-card {
+    background: #fff; color: #2177c7; min-width: 140px; border-radius: 13px; padding: 1.1rem 1.4rem;
+    box-shadow: 0 2px 18px #20e3b210; display: flex; flex-direction: column; align-items: center;
+    transition: transform .14s, box-shadow .14s;
+    position: relative;
+    cursor: pointer;
+}
+.stats-card:hover { transform: scale(1.055) translateY(-3px); box-shadow: 0 7px 30px #20e3b245;}
+.stats-icon { font-size: 2.15em; margin-bottom: 0.5em;}
+.stats-number { font-size: 2.1em; font-weight: 900; margin-bottom: 0.17em;}
+.stats-label { font-size: 1.03em; color: #2dd4bf; font-weight: 700;}
+.stats-badge {
+    position: absolute; top: 11px; right: 13px; font-size: 0.88em; background: #e63946;
+    color: #fff; border-radius: 8px; padding: 1px 10px;
+}
+.dashboard-search-wrap {
+    max-width: 390px; margin: 0 auto 2.3rem auto; text-align: center;
+}
+.dashboard-search {
+    width: 97%; padding: 0.7em 1.4em; border: 1.4px solid #6da6f7; border-radius: 19px;
+    font-size: 1.11em; outline: none; box-shadow: 0 2px 10px #20e3b210;
+    margin-bottom: 2px;
+}
+.dashboard-search:focus { border-color: #20e3b2; }
+.citation-med {
+    background: linear-gradient(100deg,#20e3b2 50%,#6da6f7 100%);
+    color: #fff; border-radius: 11px; padding: 1.15em 1.2em; margin: 1.1em auto 2.1em auto;
+    font-size: 1.09em; text-align: center; box-shadow: 0 2px 16px #6da6f721; max-width: 570px;
+    font-style: italic; font-family: 'Montserrat',sans-serif;
+}
+.dashboard-patient-list { margin-top: 0.4rem; display: flex; flex-direction: column; gap: 1.45rem;}
+.patient-card {
+    display: flex; align-items: center; justify-content: space-between; background: #fff;
+    border-radius: 15px; padding: 1.15rem 2rem 1.15rem 1.5rem; box-shadow: 0 2px 14px #36a9e10a;
+    transition: box-shadow 0.19s, border 0.23s, transform .12s;
+    border-left: 8px solid #43e97b;
+    position: relative;
+}
+.patient-card:hover { box-shadow: 0 8px 28px #20e3b24a; border-left: 8px solid #6da6f7; transform:scale(1.012);}
+.patient-meta { display: flex; align-items: center; gap: 1.22rem;}
+.patient-avatar {
+    width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
+    border: 2.5px solid #36a9e1; background: #e0f7fa;
+    box-shadow: 0 2px 8px #20e3b215;
+    margin-right: 0.6rem;
+}
+.patient-details { display: flex; flex-direction: column; justify-content: center;}
+.patient-name { font-weight: 700; font-size: 1.13rem; color: #2177c7; margin-bottom: 0.12rem;}
+.patient-email { color: #6b7280; font-size: 0.97rem; font-weight: 500;}
+.patient-badges {margin-top: 0.16em;}
+.badge-attente {
+    background: #fff7d6; color: #b17900; border-radius:8px; font-size:0.97em;
+    padding: 0.19em 0.79em; font-weight: 700; margin-left: 0.4em;
+    display: inline-block;
+    animation: badgePulse 1.25s infinite alternate;
+}
+@keyframes badgePulse {
+    0% {box-shadow:0 0 0 0 #ffd4663b;}
+    100% {box-shadow:0 0 9px 4px #ffd4663b;}
+}
+.open-file-btn {
+    background: linear-gradient(90deg, #6da6f7 0%, #20e3b2 100%);
+    color: #fff; border: none; padding: 0.69rem 1.7rem; border-radius: 999px;
+    font-weight: 700; font-size: 1.06rem; display: flex; align-items: center; gap: 0.5rem;
+    box-shadow: 0 2px 12px #20e3b216; text-decoration: none; transition: background 0.14s, box-shadow 0.14s, transform 0.15s;
+}
+.open-file-btn i { font-size: 1.12rem;}
+.open-file-btn:hover {
+    background: linear-gradient(90deg, #20e3b2 0%, #6da6f7 100%);
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 5px 19px #36a9e122;
+    color: #fff;
+    text-decoration: none;
+}
+.no-patients {
+    background: #fff; border-radius: 15px; padding: 2.3rem 0.7rem; color: #94a3b8; text-align: center;
+    margin-top: 2rem; box-shadow: 0 2px 14px #36a9e10a; font-size: 1.13rem;
+}
+.no-patients i { font-size: 2.2rem; margin-bottom: 1rem; color: #dbeafe;}
+@media (max-width: 900px) {
+    .doctor-dashboard-container { max-width: 99vw; padding: 0 0.1rem;}
+    .stats-bar { flex-wrap:wrap; gap:1.2rem;}
+    .patient-card { flex-direction: column; align-items: flex-start; gap: 1.07rem; padding: 1.15rem 1.2rem;}
+    .patient-meta { gap: 0.69rem;}
+}
+</style>
+
+<div class="doctor-dashboard-container">
+    <div class="doctor-header">
+        <h2><i class="fas fa-user-md"></i> Tableau de Bord Médecin</h2>
+        <div class="subtitle">
+            Visualisez les analyses, suivez vos patients et consultez les dossiers médicaux en toute sécurité.
+        </div>
+        <!-- STATISTICS BAR -->
+        <div class="stats-bar">
+            <div class="stats-card">
+                <span class="stats-icon"><i class="fas fa-users"></i></span>
+                <span class="stats-number">{{ patients|length }}</span>
+                <span class="stats-label">Patients</span>
+            </div>
+            <div class="stats-card">
+                <span class="stats-icon"><i class="fas fa-file-medical-alt"></i></span>
+                <span class="stats-number">{{ analyses_validees }}</span>
+                <span class="stats-label">Analyses validées</span>
+            </div>
+            <div class="stats-card">
+                <span class="stats-icon"><i class="fas fa-hourglass-half"></i></span>
+                <span class="stats-number">{{ pending_total }}</span>
+                <span class="stats-label">En attente</span>
+                {% if pending_total > 0 %}
+                    <span class="stats-badge">Urgent</span>
+                {% endif %}
+            </div>
+        <div class="stats-card">
+    <span class="stats-icon"><i class="fas fa-percentage"></i></span>
+    <span class="stats-number">
+        {% set total = analyses_validees + pending_total %}
+        {{ ((analyses_validees / total) * 100) | round(1) if total > 0 else 0 }}%
+    </span>
+    <span class="stats-label">Taux de validation</span>
+</div>
+        </div>
+        <!-- Citation médicale inspirante -->
+        <div class="citation-med">
+            "Soigner, c'est parfois guérir, souvent soulager, toujours écouter."
+        </div>
+        <!-- Recherche patient -->
+        <div class="dashboard-search-wrap">
+            <input type="text" id="search-patient" class="dashboard-search" placeholder="Rechercher un patient..." onkeyup="filterPatients()">
+        </div>
+    </div>
+    <h3 style="text-align:center; color:#2563eb; margin:2.5rem 0 1.6rem 0; font-weight:700;">
+        Liste de vos patients
+    </h3>
+    <div class="dashboard-patient-list" id="patients-list">
+        {% for patient in patients %}
+            <div class="patient-card">
+                <div class="patient-meta">
+                    <img class="patient-avatar"
+                        src="{{ url_for('static', filename=(patient.photo_path if patient.photo_path else 'img/avatar.png')) }}"
+                        alt="Avatar">
+                    <div class="patient-details">
+                        <span class="patient-name">{{ patient.get_full_name() }}</span>
+                        <span class="patient-email">{{ patient.email }}</span>
+                        <div class="patient-badges">
+                            {% if pending_counts[patient.id] > 0 %}
+                                <span class="badge-attente">
+                                    {{ pending_counts[patient.id] }} analyse{{ 's' if pending_counts[patient.id] > 1 else '' }} en attente
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <a href="{{ url_for('doctor.patient_info', patient_id=patient.id) }}" class="open-file-btn">
+                    <i class="fas fa-notes-medical"></i> Dossier médical
+                </a>
+            </div>
+        {% else %}
+            <div class="no-patients">
+                <i class="fas fa-user-friends"></i>
+                <h4>Aucun patient assigné</h4>
+                <p>Vous n'avez actuellement aucun patient dans votre liste.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function filterPatients() {
+    let input = document.getElementById('search-patient');
+    let filter = input.value.toLowerCase();
+    let patientCards = document.querySelectorAll('.patient-card');
+    patientCards.forEach(function(card) {
+        let name = card.querySelector('.patient-name').textContent.toLowerCase();
+        let email = card.querySelector('.patient-email').textContent.toLowerCase();
+        card.style.display = (name.includes(filter) || email.includes(filter)) ? 'flex' : 'none';
+    });
+}
+</script>
+{% endblock %}

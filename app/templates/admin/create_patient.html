@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Créer un Patient{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --blue: #2676e7;
+        --teal: #1fd1b1;
+        --bg-glass: rgba(255,255,255,0.88);
+        --white: #fff;
+        --shadow: 0 8px 32px #2676e72c;
+        --border-radius: 16px;
+        --accent: #6a92ea;
+        --danger: #e63946;
+    }
+    .form-modern-container {
+        max-width: 440px;
+        margin: 3.5rem auto 2rem auto;
+        background: var(--bg-glass);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        padding: 2.5rem 2.1rem 2.2rem 2.1rem;
+        position: relative;
+        backdrop-filter: blur(5px);
+        border: 1.3px solid #e3ecff57;
+        animation: fadeInUp .7s;
+    }
+    .form-modern-title {
+        color: var(--blue);
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 2rem;
+        letter-spacing: 0.7px;
+        margin-bottom: 0.4rem;
+    }
+    .form-modern-title::after {
+        content: '';
+        display: block;
+        margin: 1rem auto 0 auto;
+        width: 56px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--blue), var(--teal));
+        border-radius: 3px;
+    }
+    .modern-group {
+        margin-bottom: 1.4rem;
+        position: relative;
+    }
+    .modern-label {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #20508e;
+        display: block;
+        margin-bottom: .42rem;
+        font-family: 'Montserrat', sans-serif;
+        letter-spacing: 0.1px;
+    }
+    .modern-input,
+    .modern-select {
+        width: 100%;
+        padding: 14px 15px;
+        border: 1.2px solid #d1e2f6;
+        border-radius: 10px;
+        background: #f7faff;
+        font-size: 1.09rem;
+        font-family: 'Open Sans',sans-serif;
+        transition: border 0.2s, box-shadow 0.17s, background 0.19s;
+        outline: none;
+        box-shadow: 0 2px 12px #2676e710;
+        margin-bottom: 2px;
+    }
+    .modern-input:focus,
+    .modern-select:focus {
+        border-color: var(--blue);
+        background: var(--white);
+        box-shadow: 0 3px 16px #2676e72a;
+    }
+    .modern-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg fill='none' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='m7 10 5 5 5-5' stroke='%236a92ea' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1.2rem center;
+        background-size: 1.2rem;
+    }
+    .error-message {
+        color: var(--danger);
+        font-size: 0.91rem;
+        margin-top: 0.21rem;
+        display: block;
+        font-weight: 500;
+    }
+    .btn-modern {
+        width: 100%;
+        padding: 15px 0;
+        border: none;
+        background: linear-gradient(90deg, var(--blue), var(--teal) 95%);
+        color: var(--white);
+        font-weight: 700;
+        font-size: 1.14rem;
+        border-radius: 10px;
+        margin-top: 0.8rem;
+        letter-spacing: 1px;
+        font-family: 'Montserrat',sans-serif;
+        box-shadow: 0 4px 22px #2676e71c;
+        transition: background 0.19s, transform 0.13s;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+    .btn-modern:hover {
+        filter: brightness(1.07);
+        background: linear-gradient(90deg, var(--teal) 20%, var(--blue) 90%);
+        transform: translateY(-1.5px) scale(1.01);
+    }
+    .back-link {
+        display: block;
+        margin: 1.5rem 0 0 0;
+        color: var(--accent);
+        text-align: center;
+        text-decoration: none;
+        font-size: 1rem;
+        font-family: 'Montserrat',sans-serif;
+        transition: color 0.16s;
+    }
+    .back-link:hover { color: var(--blue);}
+    @media (max-width: 600px) {
+        .form-modern-container {padding: 1.2rem 0.4rem;}
+        .form-modern-title {font-size: 1.3rem;}
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+</style>
+
+<div class="form-modern-container">
+    <div class="form-modern-title">
+        <i class="fas fa-user-plus"></i> Créer un Patient
+    </div>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div class="modern-group">
+            <label class="modern-label">{{ form.first_name.label }}</label>
+            {{ form.first_name(class="modern-input", placeholder="Prénom du patient") }}
+            {% if form.first_name.errors %}
+                <span class="error-message">{{ form.first_name.errors[0] }}</span>
+            {% endif %}
+        </div>
+        <div class="modern-group">
+            <label class="modern-label">{{ form.last_name.label }}</label>
+            {{ form.last_name(class="modern-input", placeholder="Nom du patient") }}
+            {% if form.last_name.errors %}
+                <span class="error-message">{{ form.last_name.errors[0] }}</span>
+            {% endif %}
+        </div>
+        <div class="modern-group">
+            <label class="modern-label">{{ form.email.label }}</label>
+            {{ form.email(class="modern-input", placeholder="Email du patient") }}
+            {% if form.email.errors %}
+                <span class="error-message">{{ form.email.errors[0] }}</span>
+            {% endif %}
+        </div>
+        <div class="modern-group">
+            <label class="modern-label">{{ form.doctor_id.label }}</label>
+            {{ form.doctor_id(class="modern-select") }}
+            {% if form.doctor_id.errors %}
+                <span class="error-message">{{ form.doctor_id.errors[0] }}</span>
+            {% endif %}
+        </div>
+        {{ form.submit(class="btn-modern") }}
+        <a href="{{ url_for('admin.dashboard') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour au dashboard
+        </a>
+    </form>
+</div>
+{% endblock %}

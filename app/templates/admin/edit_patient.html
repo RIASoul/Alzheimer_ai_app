@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}Modifier Patient{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --blue: #2676e7;
+        --teal: #1fd1b1;
+        --glass-bg: rgba(255,255,255,0.93);
+        --shadow: 0 8px 32px #2676e71a;
+        --radius: 17px;
+        --accent: #6a92ea;
+        --danger: #e63946;
+    }
+    .glass-form-container {
+        max-width: 440px;
+        margin: 3rem auto 2rem auto;
+        background: var(--glass-bg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 2.7rem 2.1rem 2.1rem 2.1rem;
+        position: relative;
+        backdrop-filter: blur(7px);
+        border: 1.4px solid #e3ecff60;
+        animation: fadeInUp 0.7s;
+    }
+    .glass-form-title {
+        color: var(--blue);
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 2rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+    }
+    .glass-form-title svg {
+        color: var(--accent);
+        font-size: 1.8rem;
+    }
+    .glass-form-title::after {
+        content: '';
+        display: block;
+        margin: 1rem auto 0 auto;
+        width: 56px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--blue), var(--teal));
+        border-radius: 3px;
+    }
+    .glass-group {
+        margin-bottom: 1.25rem;
+        position: relative;
+    }
+    .glass-label {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #20508e;
+        display: block;
+        margin-bottom: .40rem;
+        font-family: 'Montserrat', sans-serif;
+    }
+    .glass-input,
+    .glass-select {
+        width: 100%;
+        padding: 15px 15px;
+        border: 1.3px solid #d1e2f6;
+        border-radius: 11px;
+        background: #f7faff;
+        font-size: 1.08rem;
+        font-family: 'Open Sans',sans-serif;
+        transition: border 0.18s, box-shadow 0.16s, background 0.18s;
+        outline: none;
+        box-shadow: 0 2px 12px #2676e70e;
+        margin-bottom: 2px;
+    }
+    .glass-input:focus,
+    .glass-select:focus {
+        border-color: var(--blue);
+        background: var(--white);
+        box-shadow: 0 3px 16px #2676e72a;
+    }
+    .glass-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg fill='none' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='m7 10 5 5 5-5' stroke='%236a92ea' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1.2rem center;
+        background-size: 1.2rem;
+    }
+    .error-message {
+        color: var(--danger);
+        font-size: 0.95rem;
+        margin-top: 0.13rem;
+        display: block;
+        font-weight: 500;
+    }
+    .btn-glass {
+        width: 100%;
+        padding: 15px 0;
+        border: none;
+        background: linear-gradient(90deg, var(--blue), var(--teal) 95%);
+        color: white;
+        font-weight: 700;
+        font-size: 1.14rem;
+        border-radius: 11px;
+        margin-top: 0.6rem;
+        letter-spacing: 1px;
+        font-family: 'Montserrat',sans-serif;
+        box-shadow: 0 4px 22px #2676e71c;
+        transition: background 0.17s, transform 0.13s;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+    .btn-glass:hover {
+        filter: brightness(1.07);
+        background: linear-gradient(90deg, var(--teal) 10%, var(--blue) 95%);
+        transform: translateY(-2px) scale(1.01);
+    }
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.8rem;
+    }
+    .back-btn-glass {
+        padding: 0 1.8rem;
+        border: 1.3px solid #d1e2f6;
+        border-radius: 10px;
+        font-size: 1rem;
+        background: #f7faff;
+        color: #20508e;
+        font-family: 'Montserrat',sans-serif;
+        font-weight: 600;
+        transition: background 0.15s, color 0.15s, border 0.15s;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 120px;
+    }
+    .back-btn-glass:hover {
+        background: #e5f0ff;
+        color: var(--blue);
+        border-color: var(--accent);
+    }
+    @media (max-width: 600px) {
+        .glass-form-container {padding: 1.1rem 0.2rem;}
+        .glass-form-title {font-size: 1.23rem;}
+        .action-buttons {flex-direction: column;}
+        .btn-glass, .back-btn-glass {width: 100%;}
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(38px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+</style>
+
+<div class="glass-form-container">
+    <div class="glass-form-title">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
+            <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M20.59 22C20.59 18.13 16.74 15 12 15C7.26 15 3.41 18.13 3.41 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Modifier Patient
+    </div>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="glass-group">
+            <label class="glass-label">{{ form.first_name.label }}</label>
+            {{ form.first_name(class="glass-input", placeholder="Prénom du patient") }}
+            {% if form.first_name.errors %}
+                <span class="error-message">{{ form.first_name.errors[0] }}</span>
+            {% endif %}
+        </div>
+        <div class="glass-group">
+            <label class="glass-label">{{ form.last_name.label }}</label>
+            {{ form.last_name(class="glass-input", placeholder="Nom du patient") }}
+            {% if form.last_name.errors %}
+                <span class="error-message">{{ form.last_name.errors[0] }}</span>
+            {% endif %}
+        </div>
+        <div class="glass-group">
+            <label class="glass-label">{{ form.email.label }}</label>
+            {{ form.email(class="glass-input", placeholder="email@exemple.com") }}
+            {% if form.email.errors %}
+                <span class="error-message">{{ form.email.errors[0] }}</span>
+            {% endif %}
+        </div>
+        <div class="glass-group">
+            <label class="glass-label">{{ form.doctor_id.label }}</label>
+            {{ form.doctor_id(class="glass-select") }}
+            {% if form.doctor_id.errors %}
+                <span class="error-message">{{ form.doctor_id.errors[0] }}</span>
+            {% endif %}
+        </div>
+        <div class="action-buttons">
+            {{ form.submit(class="btn-glass") }}
+            <a href="{{ url_for('admin.dashboard') }}" class="back-btn-glass">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" style="margin-right:7px;"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Annuler
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

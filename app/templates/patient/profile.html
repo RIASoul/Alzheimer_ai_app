@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="profile-page">
+    <div class="profile-banner"></div>
+    <div class="profile-card">
+        <div class="profile-avatar-wrap">
+            <img class="profile-avatar" src="{{ url_for('static', filename=(user.photo_path if user.photo_path else 'img/avatar_placeholder.png')) }}" alt="Photo de profil">
+            <form method="POST" enctype="multipart/form-data" class="profile-upload-form">
+                <label class="profile-upload-btn">
+                    <input type="file" name="photo" accept="image/*" onchange="this.form.submit();">
+                    <i class="fas fa-camera"></i>
+                </label>
+            </form>
+        </div>
+        <h2 class="profile-name">{{ user.first_name }} {{ user.last_name }}</h2>
+        <span class="profile-role patient"><i class="fas fa-user-injured"></i> PATIENT</span>
+        <div class="profile-info">
+            <div><i class="fas fa-id-card"></i> <strong>ID :</strong> #{{ user.id }}</div>
+            <div><i class="fas fa-envelope"></i> <strong>Email :</strong> {{ user.email }}</div>
+            <div class="profile-actions">
+        <!-- Bouton Modifier le mot de passe -->
+        <a href="{{ url_for('auth.forgot_password') }}" class="profile-password-btn">
+            <i class="fas fa-key"></i> Modifier mon mot de passe
+        </a>
+      
+    </div>
+              
+            
+        </div>
+        <hr class="profile-hr">
+        <div class="profile-details-extra">
+            <div>
+                <i class="fas fa-heartbeat"></i>
+                <span>Votre santé, notre priorité.</span>
+            </div>
+            <div>
+                <i class="fas fa-hospital-user"></i>
+                <span>Dossier patient sécurisé</span>
+            </div>
+        </div>
+        <div class="profile-qr-block">
+    <img class="profile-qr-img"
+         src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=PATIENT-{{ user.id }}"
+         alt="QR Patient"/>
+    <div class="profile-qr-label">
+        <i class="fas fa-qrcode"></i> Mon QR code patient
+    </div>
+</div>
+
+        <a href="{{ url_for('patient.dashboard') }}" class="profile-back-btn">
+            <i class="fas fa-arrow-left"></i> Retour à l’espace patient
+        </a>
+    </div>
+</div>
+
+<style>
+body {
+    background: #f4f9fb url("{{ url_for('static', filename='img/bg_profile_medical.jpg') }}") repeat center top;
+    background-size: cover;
+}
+.profile-page {
+    min-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profile-banner {
+    width: 100%;
+    height: 190px;
+    background: linear-gradient(100deg, #36a9e1 20%, #5d69f4 70%, #00d0c5 100%);
+    background-blend-mode: multiply;
+    border-radius: 0 0 54px 54px;
+    margin-bottom: -95px;
+    box-shadow: 0 7px 38px #5d69f430;
+}
+.profile-card {
+    background: #fff;
+    border-radius: 22px;
+    max-width: 420px;
+    width: 98vw;
+    box-shadow: 0 9px 44px #5d69f429;
+    padding: 38px 34px 22px 34px;
+    text-align: center;
+    margin: 0 auto 34px auto;
+    position: relative;
+    z-index: 2;
+}
+.profile-avatar-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -85px;
+    position: relative;
+}
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 18px #2676e733;
+    background: #d4f2ff;
+}
+.profile-upload-form {
+    position: absolute;
+    right: 19px;
+    bottom: 0;
+}
+.profile-upload-btn {
+    background: #36a9e1;
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px #36a9e128;
+    cursor: pointer;
+    transition: background .15s;
+    font-size: 1.18em;
+}
+.profile-upload-btn:hover {
+    background: #00d0c5;
+}
+.profile-upload-btn input[type="file"] {
+    display: none;
+}
+.profile-name {
+    margin: 16px 0 3px 0;
+    font-size: 1.7em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #353b61;
+}
+.profile-role {
+    display: inline-block;
+    background: #e5f5fd;
+    color: #36a9e1;
+    font-weight: bold;
+    border-radius: 11px;
+    font-size: 1em;
+    padding: 5px 14px 5px 11px;
+    margin-bottom: 17px;
+    letter-spacing: 1.1px;
+}
+.profile-role.patient i { margin-right: 7px; }
+.profile-info {
+    margin: 0 0 12px 0;
+    color: #425080;
+    font-size: 1.07em;
+    text-align: left;
+}
+.profile-info div {
+    margin: 7px 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.profile-info i {
+    color: #5d69f4;
+}
+.profile-hr {
+    border: none;
+    border-top: 1.5px solid #e7eaf6;
+    margin: 16px 0 14px 0;
+}
+.profile-details-extra {
+    margin: 15px 0 25px 0;
+    color: #36a9e1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.04em;
+}
+.profile-details-extra i {
+    margin-right: 6px;
+    color: #0ed7b8;
+}
+.profile-back-btn {
+    display: inline-block;
+    background: linear-gradient(100deg, #36a9e1 10%, #6dfadf 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 9px 24px;
+    text-decoration: none;
+    font-size: 1.11em;
+    font-weight: 600;
+    margin-top: 14px;
+    box-shadow: 0 2px 12px #6dfadf36;
+    transition: background .14s, box-shadow .13s;
+}
+.profile-back-btn:hover {
+    background: linear-gradient(100deg, #3e8de0 30%, #36a9e1 90%);
+    box-shadow: 0 3px 18px #36a9e1aa;
+    color: #fff;
+}
+@media (max-width: 700px) {
+    .profile-card {padding: 22px 7vw 14px 7vw;}
+    .profile-banner {height: 120px; margin-bottom:-65px;}
+    .profile-avatar {width:78px;height:78px;}
+    .profile-avatar-wrap {margin-top:-50px;}
+}
+.profile-password-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #2676e7 50%, #2de0bc 100%);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    padding: 0.74em 1.45em;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px #2676e721;
+    margin: 22px 0 9px 0;
+    font-size: 1.07em;
+    text-decoration: none;
+    transition: background 0.2s, box-shadow 0.18s;
+}
+.profile-password-btn i {
+    margin-right: 0.5em;
+    font-size: 1.1em;
+}
+.profile-password-btn:hover {
+    background: linear-gradient(90deg, #2de0bc 0%, #2676e7 100%);
+    color: #fff;
+    box-shadow: 0 4px 18px #2de0bc22;
+}
+</style>
+</div>
+{% endblock %}

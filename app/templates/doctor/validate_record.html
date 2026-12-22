@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Validation de l'analyse du patient</h2>
+
+<p><strong>IRM analysée :</strong></p>
+<img src="{{ url_for('static', filename=record.mri_image_path) }}" class="img-thumbnail" style="max-width: 300px;">
+
+<p><strong>Résultat IA :</strong> {{ record.ai_analysis }} (score: {{ record.ai_score|round(2) }})</p>
+
+<form method="POST" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+
+  <div class="form-group">
+    {{ form.validation.label }}<br>
+    {{ form.validation(class='form-check-input') }}
+  </div>
+
+  <div class="form-group">
+    {{ form.stage.label }}<br>
+    {{ form.stage(class='form-control') }}
+  </div>
+
+  <div class="form-group">
+    {{ form.doctor_notes.label }}<br>
+    {{ form.doctor_notes(class='form-control', rows=4) }}
+  </div>
+
+  <div class="form-check">
+    {{ form.reevaluation(class='form-check-input') }} {{ form.reevaluation.label }}<br>
+    {{ form.recommendations(class='form-check-input') }} {{ form.recommendations.label }}<br>
+    {{ form.treatment(class='form-check-input') }} {{ form.treatment.label }}
+  </div>
+
+  <div class="form-group mt-3">
+    {{ form.report_pdf.label }}
+    {{ form.report_pdf(class='form-control-file') }}
+  </div>
+
+  <button type="submit" class="btn btn-success mt-3">Valider et générer le rapport</button>
+</form>
+
+
+{% if record.additional_file_path %}
+  <hr>
+  <h5>📎 Fichier complémentaire déjà joint :</h5>
+  <a href="{{ url_for('static', filename=record.additional_file_path.split('static/')[1]) }}"
+     class="btn btn-outline-secondary" target="_blank">
+     Télécharger le fichier
+  </a>
+{% endif %}
+
+
+
+{% endblock %}

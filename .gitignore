@@ -1,0 +1,43 @@
+# Environnement virtuel
+venv/
+.venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# Modeles IA (trop lourds pour GitHub)
+/models/
+*.h5
+*.keras
+*.zip
+
+# Donnees et images IRM
+/Data/
+
+# Fichiers envoyes par les utilisateurs (le CSS et le JS de static restent suivis)
+**/static/uploads/
+
+# Base de donnees
+instance/
+*.db
+*.sqlite3
+
+# Secrets et notes locales
+.env
+.env.*
+!.env.example
+Activation.txt
+
+# Systeme et logs
+*.log
+.DS_Store
+Thumbs.db

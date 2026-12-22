@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="profile-doctor-wrapper">
+    <div class="doctor-banner-bg">
+        <div class="doctor-photo-edit">
+            <img class="doctor-avatar" src="{{ url_for('static', filename=(user.photo_path if user.photo_path else 'img/avatar_medecin.png')) }}" alt="Photo du médecin">
+            <form method="POST" enctype="multipart/form-data" class="doctor-upload-form">
+                <label class="doctor-upload-btn" title="Changer la photo">
+                    <input type="file" name="photo" accept="image/*" onchange="this.form.submit();">
+                    <i class="fas fa-camera"></i>
+                </label>
+            </form>
+        </div>
+        <div class="doctor-banner-name">
+            <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+            <span class="doctor-role-badge"><i class="fas fa-user-md"></i> MÉDECIN</span>
+        </div>
+    </div>
+
+    <div class="doctor-main-card">
+        <div class="doctor-info-row">
+            <div class="doctor-info-item">
+                <i class="fas fa-id-badge"></i> <strong>ID :</strong> #{{ user.id }}
+            </div>
+            <div class="doctor-info-item">
+                <i class="fas fa-envelope"></i> <strong>Email :</strong> {{ user.email }}
+            </div>
+            {% if user.specialty %}
+            <div class="doctor-info-item">
+                <i class="fas fa-stethoscope"></i> <strong>Spécialité :</strong> {{ user.specialty }}
+            </div>
+            {% endif %}
+        </div>
+        <div class="doctor-stats-row">
+            <div class="doctor-stat-block">
+                <i class="fas fa-users"></i>
+                <div class="stat-label">Patients suivis</div>
+                <div class="stat-value">{{ user.assigned_patients.count() if user.assigned_patients else 0 }}</div>
+            </div>
+            <div class="doctor-stat-block">
+                <i class="fas fa-file-medical-alt"></i>
+                <div class="stat-label">Analyses validées</div>
+                <div class="stat-value">{{ user.doctor_records.filter_by(status='validated').count() if user.doctor_records else 0 }}</div>
+            </div>
+            <div class="doctor-stat-block doctor-qr-block">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=98x98&data=DOCTOR-{{ user.id }}" alt="QR médecin">
+                <div class="stat-label"><i class="fas fa-qrcode"></i> QR d’identification</div>
+            </div>
+        </div>
+        <div class="doctor-bio-block">
+            <i class="fas fa-quote-left"></i>
+            <span>
+              <em>
+                {% if user.bio %}
+                  {{ user.bio }}
+                {% else %}
+                  "Soigner, c’est écouter, accompagner et innover chaque jour pour la santé de nos patients."
+                {% endif %}
+              </em>
+            </span>
+        </div>
+        <div class="doctor-actions">
+            <a href="{{ url_for('auth.forgot_password') }}" class="doctor-password-btn">
+                <i class="fas fa-key"></i> Modifier mon mot de passe
+            </a>
+            <a href="{{ url_for('doctor.dashboard') }}" class="doctor-back-btn">
+                <i class="fas fa-arrow-left"></i> Retour à l’espace médecin
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-doctor-wrapper {
+    max-width: 720px;
+    margin: 30px auto;
+    border-radius: 24px;
+    box-shadow: 0 8px 46px #2676e714;
+    background: #f8fbff;
+    overflow: hidden;
+}
+.doctor-banner-bg {
+    background: linear-gradient(100deg, #3a69ec 40%, #5fd6ef 90%);
+    padding: 38px 0 0 0;
+    position: relative;
+    border-radius: 0 0 64px 64px;
+    box-shadow: 0 7px 30px #5fd6ef29;
+    text-align: center;
+    min-height: 135px;
+}
+.doctor-photo-edit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-top: -58px;
+}
+.doctor-avatar {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    object-fit: cover;
+    box-shadow: 0 6px 18px #2676e733;
+    background: #e6f4ff;
+    z-index: 2;
+}
+.doctor-upload-form {
+    position: absolute;
+    right: -7px; bottom: 7px;
+}
+.doctor-upload-btn {
+    background: #38c0e9;
+    color: #fff;
+    padding: 8px 11px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px #38c0e92a;
+    cursor: pointer;
+    transition: background .17s;
+    font-size: 1.22em;
+    border: 2.5px solid #fff;
+}
+.doctor-upload-btn:hover { background: #2676e7; }
+.doctor-upload-btn input[type="file"] { display: none; }
+
+.doctor-banner-name h2 {
+    margin: 16px 0 3px 0;
+    font-size: 2.1em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 3px 22px #2676e720;
+    letter-spacing: 0.7px;
+}
+.doctor-role-badge {
+    display: inline-block;
+    background: #e2f5fc;
+    color: #2676e7;
+    font-weight: 700;
+    border-radius: 11px;
+    font-size: 1.08em;
+    padding: 5px 16px 6px 12px;
+    margin: 0 0 17px 0;
+    letter-spacing: 1.1px;
+    box-shadow: 0 1px 8px #fff9;
+}
+.doctor-role-badge i { margin-right: 8px; }
+
+.doctor-main-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 34px 36px 26px 36px;
+    margin: 0 20px 30px 20px;
+    box-shadow: 0 4px 32px #3a69ec12;
+    margin-top: -30px;
+    position: relative;
+    z-index: 1;
+}
+.doctor-info-row {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 1.11em;
+    margin-bottom: 17px;
+    color: #23406a;
+}
+.doctor-info-item { display: flex; align-items: center; gap: 9px; }
+.doctor-info-item i { color: #3a69ec; font-size: 1.13em; }
+.doctor-stats-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 30px 0 19px 0;
+    flex-wrap: wrap;
+}
+.doctor-stat-block {
+    background: #e8f4fe;
+    border-radius: 15px;
+    box-shadow: 0 1px 8px #3a69ec11;
+    padding: 16px 30px;
+    text-align: center;
+    min-width: 140px;
+    min-height: 102px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.doctor-stat-block i { font-size: 2.18em; color: #38c0e9; margin-bottom: 4px; }
+.doctor-qr-block img { width: 98px; height: 98px; border-radius: 12px; box-shadow: 0 2px 14px #2676e128; border: 3px solid #e3f0ff; margin-bottom: 4px; }
+.stat-label { color: #2676e7; font-weight: 600; margin-top: 5px; font-size: 1.01em; }
+.stat-value { font-size: 1.5em; color: #12458a; font-weight: 700; margin-top: 4px; }
+.doctor-bio-block {
+    background: #f7faff;
+    border-left: 6px solid #38c0e9;
+    border-radius: 10px;
+    margin: 20px 0 0 0;
+    padding: 13px 17px;
+    font-size: 1.09em;
+    color: #2676e7;
+    box-shadow: 0 1px 8px #38c0e910;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.doctor-bio-block i { color: #a7e1f9; margin-top: 3px; }
+.doctor-actions {
+    display: flex;
+    gap: 22px;
+    margin: 27px 0 13px 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.doctor-password-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #2676e7 50%, #2de0bc 100%);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    padding: 0.74em 1.45em;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px #2676e721;
+    font-size: 1.07em;
+    text-decoration: none;
+    transition: background 0.2s, box-shadow 0.18s;
+}
+.doctor-password-btn i { margin-right: 0.5em; font-size: 1.13em; }
+.doctor-password-btn:hover { background: linear-gradient(90deg, #2de0bc 0%, #2676e7 100%); box-shadow: 0 4px 18px #2de0bc22; color: #fff; }
+.doctor-back-btn {
+    display: inline-block;
+    background: linear-gradient(100deg, #3a69ec 10%, #36a9e1 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.74em 1.45em;
+    text-decoration: none;
+    font-size: 1.07em;
+    font-weight: 600;
+    margin-top: 0;
+    box-shadow: 0 2px 12px #36a9e136;
+    transition: background .14s, box-shadow .13s;
+}
+.doctor-back-btn:hover { background: linear-gradient(100deg, #36a9e1 30%, #3a69ec 90%); color: #fff; box-shadow: 0 3px 18px #36a9e1aa;}
+@media (max-width: 900px) {
+    .profile-doctor-wrapper {max-width:99vw;}
+    .doctor-main-card {padding: 15px 7vw 13px 7vw;}
+    .doctor-banner-bg {min-height:90px;}
+}
+@media (max-width: 700px) {
+    .doctor-main-card {padding: 10px 3vw 11px 3vw;}
+    .doctor-info-row {gap: 10px;}
+    .doctor-banner-bg {min-height:60px;}
+    .doctor-stat-block {padding: 11px 4vw;}
+    .doctor-qr-block img {width:70px;height:70px;}
+}
+</style>
+{% endblock %}

@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --blue: #2d80e7;
+        --green: #36e1a6;
+        --accent: #4fc3f7;
+        --white: #fff;
+        --frost: rgba(255,255,255,0.84);
+        --shadow: 0 8px 32px rgba(45,128,231,0.12);
+        --border-radius: 16px;
+        --header-shadow: 0 2px 32px #4fc3f73a;
+        --text-dark: #183057;
+        --text-soft: #54729e;
+        --danger: #ff4a4a;
+    }
+    body {
+        background: linear-gradient(120deg, #e8f4fa 0%, #c5f1e0 100%);
+    }
+    .dashboard-hero {
+        background: var(--frost);
+        box-shadow: var(--header-shadow);
+        border-radius: var(--border-radius);
+        padding: 2.1rem 2.4rem 1.5rem 2.4rem;
+        margin: 2.5rem auto 2.2rem auto;
+        max-width: 1200px;
+        display: flex;
+        align-items: center;
+        gap: 2.2rem;
+        position: relative;
+    }
+    .dashboard-hero .icon-hero {
+        background: linear-gradient(135deg, var(--blue), var(--green));
+        color: var(--white);
+        font-size: 3rem;
+        border-radius: 14px;
+        padding: 1.2rem;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 8px 28px #2d80e731;
+    }
+    .dashboard-hero-content h2 {
+        color: var(--text-dark);
+        font-weight: 800;
+        font-size: 2.2rem;
+        margin-bottom: .33rem;
+        letter-spacing: 0.5px;
+    }
+    .dashboard-hero-content p {
+        color: var(--text-soft);
+        font-size: 1.1rem;
+        margin-bottom: 0.6rem;
+        font-weight: 500;
+    }
+    .dashboard-stats {
+        display: flex;
+        gap: 2rem;
+        margin-top: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .dashboard-stat {
+        background: linear-gradient(120deg, #f8fcff 60%, #e0f7ef 100%);
+        border-radius: 14px;
+        box-shadow: 0 3px 18px #2d80e71a;
+        padding: 1.1rem 1.9rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 140px;
+    }
+    .dashboard-stat .stat-value {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--blue);
+    }
+    .dashboard-stat .stat-label {
+        font-size: 1rem;
+        color: var(--text-soft);
+        margin-top: 0.15rem;
+    }
+
+    /* Actions rapides */
+    .quick-actions-admin {
+        margin: 2.1rem auto 1.6rem auto;
+        max-width: 1200px;
+        display: flex;
+        gap: 1.2rem;
+    }
+    .quick-actions-admin a {
+        background: linear-gradient(90deg, var(--blue), var(--green) 80%);
+        color: var(--white);
+        padding: 0.88rem 2.1rem;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 1.07rem;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 10px #2d80e74c;
+        text-decoration: none;
+        transition: transform 0.14s;
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+    }
+    .quick-actions-admin a i {
+        font-size: 1.05em;
+    }
+    .quick-actions-admin a:hover {
+        transform: translateY(-2px) scale(1.02);
+        filter: brightness(1.09);
+    }
+
+    /* Tables custom */
+    .custom-table-section {
+        margin: 1.6rem auto 2.5rem auto;
+        max-width: 1200px;
+        background: var(--frost);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        padding: 2rem 1.2rem;
+    }
+    .table-title {
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 1.2rem;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+    }
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: var(--white);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 12px #2d80e711;
+        margin-bottom: 1.3rem;
+    }
+    th, td {
+        padding: 1rem 1.1rem;
+        text-align: left;
+        border-bottom: 1px solid #e6eff8;
+    }
+    th {
+        background: linear-gradient(90deg, var(--blue) 95%, var(--green));
+        color: var(--white);
+        font-weight: 600;
+        border-bottom: 0;
+        font-size: 1.04rem;
+    }
+    tr:last-child td {
+        border-bottom: none;
+    }
+    .actions {
+        display: flex;
+        gap: 0.55rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .btn-table {
+        padding: 0.41rem 1.1rem;
+        border-radius: 8px;
+        font-weight: 600;
+        border: none;
+        outline: none;
+        font-size: .99rem;
+        cursor: pointer;
+        transition: filter 0.18s, background 0.21s;
+    }
+    .btn-edit {
+        background: var(--accent);
+        color: var(--white);
+    }
+    .btn-edit:hover { filter: brightness(1.1); }
+    .btn-delete {
+        background: var(--danger);
+        color: var(--white);
+    }
+    .btn-delete:hover { filter: brightness(1.1);}
+    .badge {
+        display: inline-block;
+        padding: 0.33rem 1.1rem;
+        border-radius: 16px;
+        font-size: 0.96rem;
+        font-weight: 600;
+        background: #eafaf5;
+        color: #18a178;
+        box-shadow: 0 1px 8px #36e1a633;
+    }
+    .badge-unassigned {
+        background: #fff3cd;
+        color: #b38407;
+    }
+    @media (max-width: 900px) {
+        .dashboard-hero, .custom-table-section, .quick-actions-admin {max-width:98vw;}
+        .dashboard-hero {flex-direction: column; gap: 1rem; align-items: flex-start;}
+        .dashboard-stats {gap: 1rem;}
+    }
+    @media (max-width: 600px) {
+        .dashboard-hero-content h2 {font-size: 1.3rem;}
+        .dashboard-hero {padding:1.2rem 0.5rem;}
+        .custom-table-section {padding:1rem 0.2rem;}
+        .quick-actions-admin {gap: 0.4rem; flex-direction: column;}
+        th,td {padding: 0.45rem 0.6rem;}
+        .dashboard-stat {padding: 0.6rem 0.7rem; min-width:90px;}
+    }
+</style>
+
+<!-- HERO HEADER -->
+<div class="dashboard-hero">
+    <div class="icon-hero">
+        <i class="fas fa-hospital-user"></i>
+    </div>
+    <div class="dashboard-hero-content">
+        <h2>Tableau de bord Administrateur</h2>
+        <p>Bienvenue sur l’espace de gestion. Visualisez et administrez l’ensemble du portail médical.</p>
+        <div class="dashboard-stats">
+            <div class="dashboard-stat">
+                <div class="stat-value">{{ doctors|length }}</div>
+                <div class="stat-label"><i class="fas fa-user-md"></i> Médecins</div>
+            </div>
+            <div class="dashboard-stat">
+                <div class="stat-value">{{ patients|length }}</div>
+                <div class="stat-label"><i class="fas fa-user-injured"></i> Patients</div>
+            </div>
+            <!-- À adapter ou ajouter d'autres stats si besoin -->
+        </div>
+    </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="quick-actions-admin">
+    <a href="{{ url_for('admin.create_doctor') }}"><i class="fas fa-user-md"></i>Créer un Médecin</a>
+    <a href="{{ url_for('admin.create_patient') }}"><i class="fas fa-user-plus"></i>Créer un Patient</a>
+</div>
+
+<!-- TABLE MÉDECINS -->
+<div class="custom-table-section">
+    <div class="table-title"><i class="fas fa-user-md"></i>Liste des Médecins</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Spécialité</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.get_full_name() }}</td>
+                <td>{{ doctor.email }}</td>
+                <td>{{ doctor.specialty }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('admin.edit_user', user_id=doctor.id) }}" class="btn-table btn-edit"><i class="fas fa-edit"></i> Modifier</a>
+                    <form action="{{ url_for('admin.delete_user', user_id=doctor.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-table btn-delete" onclick="return confirm('Confirmer la suppression ?');"><i class="fas fa-trash-alt"></i> Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- TABLE PATIENTS -->
+<div class="custom-table-section">
+    <div class="table-title"><i class="fas fa-user-injured"></i>Liste des Patients</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Médecin Assigné</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+            <tr>
+                <td>{{ patient.get_full_name() }}</td>
+                <td>{{ patient.email }}</td>
+                <td>
+                    {% if patient.assigned_doctor %}
+                        <span class="badge">{{ patient.assigned_doctor.get_full_name() }}</span>
+                    {% else %}
+                        <span class="badge badge-unassigned">Non assigné</span>
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    <a href="{{ url_for('admin.edit_user', user_id=patient.id) }}" class="btn-table btn-edit"><i class="fas fa-edit"></i> Modifier</a>
+                    <form action="{{ url_for('admin.delete_user', user_id=patient.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-table btn-delete" onclick="return confirm('Confirmer la suppression ?');"><i class="fas fa-trash-alt"></i> Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
