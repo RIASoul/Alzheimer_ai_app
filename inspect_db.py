@@ -1,3 +1,14 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:aef89c02b78712b6819bd7e6881d87ba34a50f4afab84b48b25fb7cc1f9088a8
-size 597
+from app import create_app, db
+app = create_app()
+
+with app.app_context():
+    from app.models import User, MedicalRecord, Notification
+    print("Tables:", db.engine.table_names() if hasattr(db.engine, 'table_names') else db.inspect(db.engine).get_table_names())
+
+    print("Users:", User.query.all())
+    print("Medical Records:")
+    for rec in MedicalRecord.query.all():
+        print(rec.id, rec.patient_id, rec.doctor_id, rec.status)
+    print("Notifications:")
+    for notif in Notification.query.all():
+        print(notif.id, notif.user_id, notif.message, notif.created_at)

@@ -14,11 +14,13 @@ __pycache__/
 .idea/
 .vscode/
 
-# Modeles IA (trop lourds pour GitHub)
-/models/
+# Modeles IA
+/models/*
 *.h5
 *.keras
 *.zip
+!/models/OASIS_Model.zip
+!/Data.zip
 
 # Donnees et images IRM
 /Data/
